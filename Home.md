@@ -10,17 +10,18 @@
 
 | Section | Description |
 |---------|-------------|
-| **[[Home]]** | Overview and quick start guide |
-| **[[Installation]]** | Step-by-step installation instructions |
-| **[[Getting Started]]** | How to run the application |
-| **[[Faculty Guide]]** | Complete guide for faculty members |
-| **[[Student Guide]]** | Complete guide for students |
-| **[[Architecture]]** | System design and architecture |
-| **[[API Reference]]** | REST API documentation |
-| **[[Configuration]]** | Configuration options |
-| **[[Troubleshooting]]** | Common issues and solutions |
-| **[[Contributing]]** | How to contribute to the project |
-| **[[FAQ]]** | Frequently asked questions |
+| **[Home](#quiz-application-wiki)** | Overview and quick start guide |
+| **[Installation](#-installation-guide)** | Step-by-step installation instructions |
+| **[Getting Started](#-getting-started)** | How to run the application |
+| **[Faculty Guide](#-faculty-guide)** | Complete guide for faculty members |
+| **[Student Guide](#-student-guide)** | Complete guide for students |
+| **[Architecture](#-architecture)** | System design and architecture |
+| **[Project Structure](#-project-structure)** | Project Structure |
+| **[API Reference](#-api-reference)** | REST API documentation |
+| **[Configuration](#-configuration)** | Configuration options |
+| **[Troubleshooting](#-troubleshooting)** | Common issues and solutions |
+| **[Contributing](#-contributing)** | How to contribute to the project |
+| **[FAQ](#-frequently-asked-questions-faq)** | Frequently asked questions |
 
 ---
 
@@ -85,38 +86,37 @@ Students can join the quiz using either the **Desktop App** or the **Web Interfa
 
 ---
 
-## 🏗️ Architecture
-
+## 🏗️ [Architecture](#-architecture)
 The application follows a **three-tier architecture** with clear separation of concerns:
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│                         PRESENTATION LAYER                        │
+│                         PRESENTATION LAYER                      │
 ├─────────────────────────────┬───────────────────────────────────┤
-│   Faculty Station           │      Student Devices              │
-│   ┌─────────────────────┐   │   ┌──────────────────────────┐   │
-│   │ Faculty Dashboard   │   │   │ Desktop App (JavaFX)     │   │
-│   │     (JavaFX)        │   │   │ Web Client (Browser)     │   │
-│   └──────────┬──────────┘   │   └────────────┬─────────────┘   │
-└──────────────┼──────────────┴────────────────┼─────────────────┘
+│      Faculty Station        │         Student Devices           │
+│   ┌─────────────────────┐   │    ┌──────────────────────────┐   │
+│   │ Faculty Dashboard   │   │    │ Desktop App (JavaFX)     │   │
+│   │     (JavaFX)        │   │    │ Web Client (Browser)     │   │
+│   └──────────┬──────────┘   │    └────────────┬─────────────┘   │
+└──────────────┼──────────────┴─────────────────┼─────────────────┘
                │ REST API                       │ HTTP/REST
                │                                │
 ┌──────────────▼────────────────────────────────▼─────────────────┐
-│                       APPLICATION LAYER                          │
+│                       APPLICATION LAYER                         │
 │   ┌──────────────────────────────────────────────────────┐      │
 │   │            Spring Boot REST API                      │      │
-│   │  ┌────────────┬──────────────┬─────────────────┐    │      │
-│   │  │Controllers │   Services   │   Security      │    │      │
-│   │  └────────────┴──────────────┴─────────────────┘    │      │
+│   │  ┌────────────┬──────────────┬─────────────────┐     │      │
+│   │  │Controllers │   Services   │   Security      │     │      │
+│   │  └────────────┴──────────────┴─────────────────┘     │      │
 │   └───────────────────────┬──────────────────────────────┘      │
 └───────────────────────────┼─────────────────────────────────────┘
                             │
 ┌───────────────────────────▼─────────────────────────────────────┐
-│                         DATA LAYER                               │
-│   ┌──────────────┐  ┌──────────────┐  ┌─────────────────┐     │
-│   │ H2 Database  │  │  AI Service  │  │ Static Resources│     │
-│   │  (Embedded)  │  │   (Mock)     │  │   (Web Files)   │     │
-│   └──────────────┘  └──────────────┘  └─────────────────┘     │
+│                         DATA LAYER                              │
+│   ┌──────────────┐  ┌──────────────┐  ┌─────────────────┐       │
+│   │ H2 Database  │  │  AI Service  │  │ Static Resources│       │
+│   │  (Embedded)  │  │   (Mock)     │  │   (Web Files)   │       │
+│   └──────────────┘  └──────────────┘  └─────────────────┘       │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
@@ -335,13 +335,13 @@ Expected output:
 [INFO] Total time:  XX.XXX s
 ```
 
-> ⚠️ **Troubleshooting:** If build fails, see the [[Troubleshooting]] page.
+> ⚠️ **Troubleshooting:** If build fails, see the [Troubleshooting](#-troubleshooting) page.
 
 ---
 
 ## ✅ Installation Complete!
 
-Your Quiz Application is now ready to run. Proceed to the [[Getting Started]] guide to launch the application.
+Your Quiz Application is now ready to run. Proceed to the [Getting Started](#-getting-started) guide to launch the application.
 
 ---
 
@@ -506,9 +506,9 @@ Verify all components are running:
 ---
 
 **Next Steps:**
-- 📖 Read the [[Faculty Guide]] to learn how to create quizzes
-- 📖 Read the [[Student Guide]] to learn how to take quizzes
-- ⚙️ Check [[Configuration]] for customization options
+- 📖 Read the [Faculty Guide](#-faculty-guide) to learn how to create quizzes
+- 📖 Read the [Student Guide](#-student-guide) to learn how to take quizzes
+- ⚙️ Check [Configuration](#-configuration) for customization options
 
 ---
 
@@ -559,7 +559,7 @@ You have three options:
 1. **Select Question Count:**
    - Use the dropdown or input field
    - Options: 5, 10, 15, 20, 25, 30 questions
-   - Default: 10 questions
+   - Default: 5 questions
 
 2. **Click "Generate Questions":**
    - AI processes the syllabus
@@ -656,14 +656,14 @@ Q1. What is Java?
 
 2. **Scoreboard Display:**
    ```
-   ┌────────────────────────────────────────────────┐
-   │           Live Quiz Scoreboard                 │
+   ┌───────────────────────────────────────────────┐
+   │           Live Quiz Scoreboard                │
    ├──────┬─────────────────┬───────────┬──────────┤
    │ Rank │ Student Name    │ Enroll No │  Score   │
    ├──────┼─────────────────┼───────────┼──────────┤
    │  1   │ John Doe        │ 2021001   │  9/10 ✓  │
    │  2   │ Jane Smith      │ 2021002   │  8/10 ✓  │
-   │  3   │ Bob Johnson     │ 2021003   │  7/10 ⏳  │
+   │  3   │ Bob Johnson     │ 2021003   │  7/10 ⏳ │
    └──────┴─────────────────┴───────────┴──────────┘
    
    ✓ Submitted  ⏳ In Progress  ❌ Not Started
@@ -705,12 +705,7 @@ View all active sessions:
    - JSON (for processing)
 3. Save file to desired location
 
-**CSV Format:**
-```csv
-Name,Enrollment,Score,Percentage,Submitted At
-John Doe,2021001,9,90%,2024-11-23 10:25:30
-Jane Smith,2021002,8,80%,2024-11-23 10:28:15
-```
+
 
 ---
 
@@ -755,7 +750,7 @@ Students can rejoin using the same Session ID and OTP. Their progress is saved.
 
 ---
 
-**Next:** Read the [[Student Guide]] | Check [[API Reference]] | View [[Troubleshooting]]
+**Next:** Read the [Student Guide](#-student-guide) | Check [API Reference](#-api-reference) | View [Troubleshooting](#-troubleshooting)
 
 ---
 
@@ -841,10 +836,10 @@ Enter session details provided by faculty:
 
 ```
 ┌───────────────────────────────────────────────┐
-│  Question 1 of 10                    ⏱️ 15:00 │
+│  Question 1 of 10                             │
 ├───────────────────────────────────────────────┤
 │                                               │
-│  What is the capital of France?              │
+│  What is the capital of France?               │
 │                                               │
 │  ⚪ A) London                                 │
 │  ⚪ B) Berlin                                 │
@@ -852,7 +847,7 @@ Enter session details provided by faculty:
 │  ⚪ D) Madrid                                 │
 │                                               │
 ├───────────────────────────────────────────────┤
-│  [◀ Previous]              [Next ▶] [Submit]  │
+│  [◀ Previous] [Next ▶]              [Submit]  │
 └───────────────────────────────────────────────┘
 ```
 
@@ -863,7 +858,6 @@ Enter session details provided by faculty:
 - Selected answers are highlighted
 
 **Features:**
-- ⏱️ **Timer:** Shows remaining time (if enabled)
 - 📍 **Progress:** Current question number
 - ✅ **Selection:** Visual feedback for selected answers
 - 🔄 **Review:** Can change answers before submitting
@@ -1365,7 +1359,7 @@ submissions
 
 ---
 
-**Related Pages:** [[Architecture]] | [[API Reference]] | [[Configuration]]
+**Related Pages:** [Architecture][def] | [API Reference](#-api-reference) | [Configuration](#-configuration)
 
 ---
 
@@ -1549,8 +1543,8 @@ Start a new quiz session with generated questions.
   "otp": "456789",
   "questionCount": 10,
   "duration": 30,
-  "createdAt": "2024-11-23T10:00:00Z",
-  "expiresAt": "2024-11-23T11:00:00Z"
+  "createdAt": "2025-11-23T10:00:00Z",
+  "expiresAt": "2025-11-23T11:00:00Z"
 }
 ```
 
@@ -1594,7 +1588,7 @@ Student joins an active quiz session.
     }
   ],
   "duration": 30,
-  "startTime": "2024-11-23T10:05:00Z"
+  "startTime": "2025-11-23T10:05:00Z"
 }
 ```
 
@@ -1624,8 +1618,8 @@ Get details of a specific session.
   "facultyName": "Prof. Smith",
   "questionCount": 10,
   "participantCount": 25,
-  "startTime": "2024-11-23T10:00:00Z",
-  "expiresAt": "2024-11-23T11:00:00Z"
+  "startTime": "2025-11-23T10:00:00Z",
+  "expiresAt": "2025-11-23T11:00:00Z"
 }
 ```
 
@@ -1672,7 +1666,7 @@ Student submits quiz answers.
   "correctAnswers": 8,
   "wrongAnswers": 2,
   "rank": 3,
-  "submittedAt": "2024-11-23T10:25:30Z",
+  "submittedAt": "2025-11-23T10:25:30Z",
   "feedback": "Great job!"
 }
 ```
@@ -1703,7 +1697,7 @@ Retrieve details of a specific submission.
   "totalQuestions": 10,
   "percentage": 80,
   "timeSpent": 1234,
-  "submittedAt": "2024-11-23T10:25:30Z",
+  "submittedAt": "2025-11-23T10:25:30Z",
   "answers": [
     {
       "questionId": 1,
@@ -1740,7 +1734,7 @@ Get real-time scoreboard for a session.
       "score": 9,
       "percentage": 90,
       "status": "SUBMITTED",
-      "submittedAt": "2024-11-23T10:20:15Z"
+      "submittedAt": "2025-11-23T10:20:15Z"
     },
     {
       "rank": 2,
@@ -1749,7 +1743,7 @@ Get real-time scoreboard for a session.
       "score": 8,
       "percentage": 80,
       "status": "SUBMITTED",
-      "submittedAt": "2024-11-23T10:22:30Z"
+      "submittedAt": "2025-11-23T10:22:30Z"
     },
     {
       "rank": null,
@@ -1769,7 +1763,7 @@ Get real-time scoreboard for a session.
     "highestScore": 10,
     "lowestScore": 4
   },
-  "lastUpdated": "2024-11-23T10:25:00Z"
+  "lastUpdated": "2025-11-23T10:25:00Z"
 }
 ```
 
@@ -1794,8 +1788,8 @@ Export session results in various formats.
 **Response (CSV):**
 ```csv
 Rank,Name,Enrollment,Score,Percentage,Submitted At
-1,John Doe,2021001,9,90%,2024-11-23 10:20:15
-2,Jane Smith,2021002,8,80%,2024-11-23 10:22:30
+1,John Doe,2021001,9,90%,2025-11-23 10:20:15
+2,Jane Smith,2021002,8,80%,2025-11-23 10:22:30
 ```
 
 **Status Codes:**
@@ -1817,7 +1811,7 @@ Check if the API is running.
 ```json
 {
   "status": "UP",
-  "timestamp": "2024-11-23T10:00:00Z",
+  "timestamp": "2025-11-23T10:00:00Z",
   "version": "1.0.0"
 }
 ```
@@ -1864,7 +1858,7 @@ All error responses follow this format:
     "message": "Human-readable error message",
     "details": "Additional error details (optional)"
   },
-  "timestamp": "2024-11-23T10:00:00Z"
+  "timestamp": "2025-11-23T10:00:00Z"
 }
 ```
 
@@ -1935,7 +1929,7 @@ console.log(data);
 
 ---
 
-**Related Pages:** [[Architecture]] | [[Project Structure]] | [[Troubleshooting]]
+**Related Pages:** [Architecture][def] | [Project Structure](#-project-structure) |[Troubleshooting](#-troubleshooting)
 
 ---
 
@@ -2367,7 +2361,7 @@ Actual Behavior: [What actually happens]
 
 ---
 
-**Related Pages:** [[Installation]] | [[Configuration]] | [[FAQ]]
+**Related Pages:** [Installation][#-installation-guide] | [Configuration](#-configuration) | [FAQ](#-frequently-asked-questions-faq)
 
 ---
 
@@ -2799,7 +2793,7 @@ spring.servlet.multipart.max-request-size=50MB
 
 ---
 
-**Related Pages:** [[Installation]] | [[Getting Started]] | [[Troubleshooting]]
+**Related Pages:** [Installation][#-installation-guide] | [Getting Started](#-getting-started) | [Troubleshooting](#-troubleshooting)
 
 ---
 
@@ -3213,7 +3207,7 @@ Every contribution, no matter how small, makes this project better. We appreciat
 
 ---
 
-**Related Pages:** [[Project Structure]] | [[API Reference]] | [[Troubleshooting]]
+**Related Pages:** [Project Structure](#project-structure) | [API Reference](#-api-reference) | [Troubleshooting](#-troubleshooting)
 
 ---
 
@@ -3823,7 +3817,7 @@ See [[Contributing#Future-Enhancements]] for full list.
 
 ---
 
-**Want to contribute to these features?** Check out our [[Contributing]] guide!
+**Want to contribute to these features?** Check out our [Contributing](#-contributing) guide!
 
 ---
 
@@ -3834,7 +3828,7 @@ This project is **open source** and available under the **MIT License**.
 ```
 MIT License
 
-Copyright (c) 2024 Daku3011 and Moonshine
+Copyright (c) 2025 Daku3011
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -3949,7 +3943,7 @@ SOFTWARE.
 
 ## 📝 Changelog
 
-### Version 1.0.0 (November 2024) - Initial Release
+### Version 1.0.1 (November 2025) - Initial Release
 
 #### ✨ Features
 - ✅ JavaFX Desktop Application for Faculty
@@ -4027,29 +4021,11 @@ If you find this project helpful:
 
 ---
 
-## 🔗 Quick Links Summary
-
-| Section | Link |
-|---------|------|
-| 🏠 **Home** | [[Home]] |
-| 📥 **Installation** | [[Installation]] |
-| 🚀 **Getting Started** | [[Getting Started]] |
-| 👨‍🏫 **Faculty Guide** | [[Faculty Guide]] |
-| 👨‍🎓 **Student Guide** | [[Student Guide]] |
-| 🏗️ **Architecture** | [[Architecture]] |
-| 📁 **Project Structure** | [[Project Structure]] |
-| 🔌 **API Reference** | [[API Reference]] |
-| ⚙️ **Configuration** | [[Configuration]] |
-| 🔧 **Troubleshooting** | [[Troubleshooting]] |
-| 🤝 **Contributing** | [[Contributing]] |
-| ❓ **FAQ** | [[FAQ]] |
-
----
 
 ## 📅 Last Updated
 
-**Wiki Version:** 1.0.0  
-**Last Updated:** November 23, 2024  
+**Wiki Version:** 1.0.1 
+**Last Updated:** November 23, 2025  
 **Project Status:** ✅ Active Development
 
 ---
