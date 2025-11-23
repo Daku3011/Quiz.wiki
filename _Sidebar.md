@@ -8,7 +8,7 @@
 | **[Faculty Guide](#-faculty-guide)** | Complete guide for faculty members |
 | **[Student Guide](#-student-guide)** | Complete guide for students |
 | **[Architecture](#-architecture)** | System design and architecture |
-| **[Project Structure](#-project-structure) | Project Structure |
+| **[Project Structure](#-project-structure)** | Project Structure |
 | **[API Reference](#-api-reference)** | REST API documentation |
 | **[Configuration](#-configuration)** | Configuration options |
 | **[Troubleshooting](#-troubleshooting)** | Common issues and solutions |
